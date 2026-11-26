@@ -1,0 +1,9 @@
+services/gitea/config/
+
+repositories/finance-app/
+repositories/nexora-utils/
+
+.env
+*.log
+__pycache__/
+.venv/

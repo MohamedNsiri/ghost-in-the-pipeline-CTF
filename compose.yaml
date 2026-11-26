@@ -1,0 +1,46 @@
+name: ghost-in-the-pipeline
+
+networks:
+  frontend:
+    driver: bridge
+
+  development:
+    driver: bridge
+    internal: true
+
+  build:
+    driver: bridge
+    internal: true
+
+  production:
+    driver: bridge
+    internal: true
+
+volumes:
+  gitea_data:
+  jenkins_data:
+  registry_data:
+  audit_data:
+
+services:
+  gitea:
+    image: gitea/gitea:1-rootless
+    restart: unless-stopped
+
+    environment:
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__server__ROOT_URL: http://localhost:3000/
+      GITEA__service__DISABLE_REGISTRATION: "true"
+
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    volumes:
+      - gitea_data:/var/lib/gitea
+      - ./services/gitea/config:/etc/gitea
+    networks:
+      - frontend
+      - development
+
+    security_opt:
+      - no-new-privileges:true

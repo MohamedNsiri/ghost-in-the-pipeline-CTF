@@ -18,26 +18,41 @@ networks:
 
 volumes:
   gitea_data:
+  gitea_config:
   jenkins_data:
   registry_data:
   audit_data:
 
 services:
   gitea:
-    image: gitea/gitea:1-rootless
+    image: gitea/gitea:1.27.3-rootless
     restart: unless-stopped
 
     environment:
       GITEA__database__DB_TYPE: sqlite3
-      GITEA__server__ROOT_URL: http://localhost:3000/
+      GITEA__database__PATH: /var/lib/gitea/data/gitea.db
+
+      GITEA__server__ROOT_URL: http://localhost:${GITEA_PORT:-3000}/
+      GITEA__server__HTTP_PORT: "3000"
+      GITEA__server__DISABLE_SSH: "true"
+
+      GITEA__security__INSTALL_LOCK: "true"
+
       GITEA__service__DISABLE_REGISTRATION: "true"
+      GITEA__service__REQUIRE_SIGNIN_VIEW: "true"
+
+      GITEA__openid__ENABLE_OPENID_SIGNIN: "false"
+      GITEA__openid__ENABLE_OPENID_SIGNUP: "false"
+
+      GITEA__DEFAULT__APP_NAME: Nexora Technologies - Git Platform
 
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:${GITEA_PORT:-3000}:3000"
 
     volumes:
       - gitea_data:/var/lib/gitea
-      - ./services/gitea/config:/etc/gitea
+      - gitea_config:/etc/gitea
+
     networks:
       - frontend
       - development

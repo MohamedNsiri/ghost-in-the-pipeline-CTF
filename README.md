@@ -65,30 +65,41 @@ The planned infrastructure consists of the following components:
 
 ## Installation
 
-The project is currently under development. Complete automated provisioning will be available in the final release.
+### Requirements
 
-Start the currently implemented Gitea service:
+- Docker Engine or Docker Desktop
+- Docker Compose v2
+- Git
+- Python 3
+- curl
+- Bash
 
-```bash
-docker compose up -d gitea
-```
-
-Verify the container status:
-
-```bash
-docker compose ps
-```
-
-Access the Git platform at:
-
-http://localhost:3000
-
-Stop the infrastructure:
+### Deployment
 
 ```bash
-docker compose down
+git clone https://github.com/MohamedNsiri/ghost-in-the-pipeline-CTF.git
+cd ghost-in-the-pipeline-CTF
+chmod +x setup.sh scripts/*.sh
+./setup.sh
 ```
 
+The setup script automatically initializes the infrastructure, creates corporate identities, configures repository permissions, imports challenge resources and verifies deployment.
+
+### Initial Access
+
+- URL: http://localhost:3000
+- Username: `alex.dev`
+- Password: `Nexora-Developer2026!`
+
+### Reset
+
+To restore the challenge to its initial state:
+
+```bash
+./scripts/reset.sh
+```
+
+Warning: Resetting permanently removes existing challenge progress.
 ## Documentation
 
 - [Development documentation](docs/DEVELOPMENT.md)

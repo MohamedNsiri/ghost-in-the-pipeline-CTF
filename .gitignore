@@ -1,9 +1,16 @@
+# Local service configuration
 services/gitea/config/
 
+# Local corporate repositories
 repositories/finance-app/
 repositories/nexora-utils/
 
+# Credentials and runtime configuration
 .env
+.credentials.local
+.runtime/
+
+# Generated files
 *.log
 __pycache__/
 .venv/

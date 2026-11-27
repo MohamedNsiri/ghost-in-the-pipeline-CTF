@@ -357,3 +357,36 @@ The challenge introduces Git forensics, historical information exposure and the 
 ![Application commit history](images/08-finance-app-history.png)
 
 ![Historical information recovery](images/09-flag1-verification.png)
+
+## Automated Infrastructure Provisioning
+
+### Objective
+
+Ensure that the CTF can be deployed from a fresh repository clone without manual service configuration.
+
+### Implementation
+
+- Pinned Gitea to version 1.27.3-rootless.
+- Replaced configuration bind mounts with Docker-managed volumes.
+- Automated Gitea configuration through environment variables.
+- Implemented administrator and corporate account provisioning.
+- Automated organization, repository and team creation through the Gitea REST API.
+- Implemented Git bundle restoration to preserve vulnerable repository history.
+- Implemented automated deployment verification.
+- Implemented a destructive reset mechanism with explicit confirmation.
+
+### Technical Issues Encountered
+
+The initial readiness check failed because Gitea returned HTTP 403 to unauthenticated API requests.
+
+The readiness check was modified to accept HTTP 200 and HTTP 403 for the version endpoint, distinguishing service availability from authorization.
+
+### Validation
+
+An isolated Docker Compose project named `ghost-test` was deployed on port 3001.
+
+Automated verification confirmed successful solver authentication, authorized repository access, restricted repository isolation and recovery of Flag 1 from Git history.
+
+### Technologies and Concepts
+
+Infrastructure as Code, automated provisioning, REST APIs, RBAC, Git bundles, persistent storage, environment isolation and idempotent deployment.

@@ -144,3 +144,37 @@ This project is intended exclusively for cybersecurity education and authorized 
 All organizations, accounts, credentials and financial records used within the challenge are fictional.
 
 The infrastructure must not be exposed to public networks or used as a production environment.
+
+
+### Flag 02 — Behind the Pipeline
+
+**Difficulty:** Hard  
+**Category:** CI/CD Security, Network Trust, Broken Access Control
+
+The Nexora development infrastructure uses Jenkins to automate
+application testing and communicate with internal services.
+
+Internal services are not directly exposed to developers.
+However, being inaccessible from outside the network does
+not necessarily mean they are secure.
+
+#### Objective
+
+Recover restricted release information using the privileges
+available to a standard developer.
+
+#### Skills tested
+
+- CI/CD pipeline analysis
+- Internal network discovery
+- Docker networking
+- Internal API enumeration
+- Broken access control
+- Trust boundary analysis
+
+#### Constraints
+
+- Start as `alex.dev`.
+- No Docker host access.
+- No Jenkins administrator privileges.
+- No direct modification of infrastructure.

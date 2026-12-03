@@ -390,3 +390,17 @@ Automated verification confirmed successful solver authentication, authorized re
 ### Technologies and Concepts
 
 Infrastructure as Code, automated provisioning, REST APIs, RBAC, Git bundles, persistent storage, environment isolation and idempotent deployment.
+
+## Milestone 2 — CI/CD Infrastructure
+
+- Dedicated Jenkins build worker configured.
+- Private Gitea repository checkout operational.
+- Python build environment and pytest configured.
+- Automated SCM polling enabled.
+- Developer commits automatically trigger CI builds.
+- JUnit test results successfully published.
+- Build worker isolated through internal Docker networks.
+- Linux capabilities dropped and privilege escalation disabled.
+
+Status: Completed.
+Next milestone: CI/CD trust boundary challenge (Flag 2).

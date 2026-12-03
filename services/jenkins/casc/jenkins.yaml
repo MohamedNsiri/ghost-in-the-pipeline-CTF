@@ -1,0 +1,61 @@
+jenkins:
+  systemMessage: "Nexora Technologies - Internal CI/CD Platform"
+
+  numExecutors: 0
+
+  mode: EXCLUSIVE
+
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "security.admin"
+          name: "Security Administrator"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+
+        - id: "alex.dev"
+          name: "Alex Morgan"
+          password: "${SOLVER_PASSWORD}"
+
+  authorizationStrategy:
+    globalMatrix:
+      entries:
+        - user:
+            name: "security.admin"
+            permissions:
+              - "Overall/Administer"
+
+        - user:
+            name: "alex.dev"
+            permissions:
+              - "Overall/Read"
+              - "Job/Read"
+  nodes:
+    - permanent:
+        name: "python-build-worker"
+        nodeDescription: "Nexora Python CI Build Worker"
+        remoteFS: "/home/jenkins/agent"
+        numExecutors: 1
+        labelString: "python linux build"
+        mode: EXCLUSIVE
+        launcher:
+          inbound:
+            workDirSettings:
+              disabled: false
+              internalDir: "remoting"
+              failIfWorkDirIsMissing: false
+unclassified:
+  location:
+    url: "${JENKINS_ROOT_URL}"
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: "gitea-ci-credentials"
+              username: "ci-bot"
+              password: "${GITEA_CI_PASSWORD}"
+              description: "Nexora CI service account"
+jobs:
+  - file: /opt/nexora/jobs/finance-app-ci.groovy

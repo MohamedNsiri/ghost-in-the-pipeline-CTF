@@ -1,0 +1,8 @@
+configuration-as-code
+workflow-aggregator
+git
+credentials
+credentials-binding
+matrix-auth
+job-dsl
+junit

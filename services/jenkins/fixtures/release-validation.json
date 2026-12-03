@@ -1,0 +1,7 @@
+{
+    "environment": "internal-ci",
+    "component": "finance-app",
+    "classification": "restricted",
+    "validation_reference": "FLAG{broken_pipeline_trust_8f31c2}",
+    "purpose": "Synthetic CTF fixture"
+}

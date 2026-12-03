@@ -22,8 +22,23 @@ volumes:
   jenkins_data:
   registry_data:
   audit_data:
+  worker_data:
 
 services:
+  release-validator:
+    build:
+      context: ./services/release-validator
+
+    restart: unless-stopped
+
+    networks:
+      - build
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
   gitea:
     image: gitea/gitea:1.27.3-rootless
     restart: unless-stopped
@@ -46,6 +61,8 @@ services:
 
       GITEA__DEFAULT__APP_NAME: Nexora Technologies - Git Platform
 
+      GITEA_CI_PASSWORD: ${GITEA_CI_PASSWORD:-}
+
     ports:
       - "127.0.0.1:${GITEA_PORT:-3000}:3000"
 
@@ -59,3 +76,59 @@ services:
 
     security_opt:
       - no-new-privileges:true
+  jenkins:
+    build:
+      context: ./services/jenkins
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    environment:
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:-}
+      SOLVER_PASSWORD: ${SOLVER_PASSWORD:-}
+      GITEA_CI_PASSWORD: ${GITEA_CI_PASSWORD:-}
+      JENKINS_ROOT_URL: http://localhost:${JENKINS_PORT:-8080}/
+
+    ports:
+      - "127.0.0.1:${JENKINS_PORT:-8080}:8080"
+
+    volumes:
+      - jenkins_data:/var/jenkins_home
+      - ./services/jenkins/casc:/var/jenkins_home/casc:ro
+      - ./services/jenkins/jobs:/opt/nexora/jobs:ro
+    networks:
+      - frontend
+      - development
+      - build
+
+    security_opt:
+      - no-new-privileges:true
+  build-worker:
+    build:
+      context: ./services/build-worker
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    environment:
+      JENKINS_URL: http://jenkins:8080/
+      JENKINS_AGENT_NAME: python-build-worker
+      JENKINS_SECRET: ${JENKINS_AGENT_SECRET:-}
+      JENKINS_WEB_SOCKET: "true"
+      JENKINS_AGENT_WORKDIR: /home/jenkins/agent
+
+    volumes:
+      - worker_data:/home/jenkins/agent
+
+    networks:
+      - development
+      - build
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    depends_on:
+      - jenkins

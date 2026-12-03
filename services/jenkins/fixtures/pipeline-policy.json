@@ -1,0 +1,13 @@
+{
+    "pipeline": "finance-app-ci",
+    "stages": {
+        "unit-testing": {
+            "trust_level": "developer",
+            "release_data_access": true
+        },
+        "release-validation": {
+            "trust_level": "restricted",
+            "release_data_access": true
+        }
+    }
+}
